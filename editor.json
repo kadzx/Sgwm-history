@@ -1,0 +1,9 @@
+{
+  "duration": 120,
+  "size": "1080x1920",
+  "audio": "audio/final.wav",
+  "tracks": [
+    { "id": "bgm", "kind": "bgm", "file": "audio/bgm.wav", "gain": 0.52 },
+    { "id": "sfx", "kind": "sfx", "file": "audio/sfx.wav", "gain": 0.34 }
+  ]
+}

@@ -1,0 +1,23 @@
+# Motion Showreel runtime / preview caches
+.showreel-progress/
+.showreel-editor/
+.showreel-cache/
+shots/
+
+# Large rendered media (rebuildable from source code; attach master MP4 to GitHub Releases if needed)
+out/*.mp4
+out/*.mov
+audio/*.wav
+audio/*.mp3
+audio/narration-cache/
+
+# Intermediate per-shot / debug QA frames (keep final contact sheets, directions & review_log.md)
+qa/s0*/
+qa/directions/
+qa/text-t*.png
+qa/music-*.png
+
+# Dependencies & OS files
+node_modules/
+.DS_Store
+Thumbs.db

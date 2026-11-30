@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>上汽通用五菱发展史 1958–2026（手绘造车日志 · 120 BPM）</title>
+<style>
+  @font-face {
+    font-family: "NotoSerifSC";
+    src: url("./fonts/NotoSerifSC-VF.ttf") format("truetype");
+    font-weight: 200 900;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "NotoSansSC";
+    src: url("./fonts/NotoSansSC-VF.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: block;
+  }
+  html, body { margin: 0; background: #EFE8D8; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module" src="./preview.js"></script>
+<script type="module">
+import { DUR } from './timeline.js';
+import { stageSize, setupCanvas, loadFonts } from './motion.js';
+import { SERIF, SANS } from './artwork.js';
+import { renderFilm } from './acts.js';
+
+const { W, H } = stageSize();
+const ctx = setupCanvas(document.getElementById('c'), W, H);
+const U = Math.min(W, H) / 1080;
+
+window.DUR = DUR;
+window.RENDER_CONTEXT = true;
+window.render = (t, frame = {}) => {
+  const ft = frame.frameTime ?? t;
+  ctx.save();
+  renderFilm(ctx, W, H, t, ft);
+  ctx.restore();
+};
+
+await loadFonts([
+  SERIF(104 * U, 800),
+  SERIF(68 * U, 700),
+  SANS(34 * U, 400),
+  SANS(34 * U, 600),
+]);
+window.render(0);
+window.READY = true;
+</script>
+</body>
+</html>
